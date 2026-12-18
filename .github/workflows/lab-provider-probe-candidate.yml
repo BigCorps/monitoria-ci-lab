@@ -15,4 +15,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$GITHUB_REPOSITORY" = "BigCorps/monitoria-ci-lab"
-          gh api --method POST "repos/BigCorps/monitoria-ci-lab/statuses/3bfc672f59fad18d65d26a02beab8195d1b27d2b" -f state=pending -f context=monitoria/ci-lab-provider-probe -f description="Synthetic lab probe; not a production qualification" >/dev/null
+          gh api --method POST "repos/BigCorps/monitoria-ci-lab/statuses/3bfc672f59fad18d65d26a02beab8195d1b27d2b" -f state=failure -f context=monitoria/ci-lab-provider-probe -f description="Synthetic lab probe; not a production qualification" >/dev/null
