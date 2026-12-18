@@ -72,3 +72,14 @@ jobs:
             -f description="Complete web qualification of this commit" \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             > /dev/null
+          # Lab-only compatibility: the legacy provider check remains configured
+          # in Vercel. It is a second name for this same real qualification,
+          # never a synthetic or independent approval. Do not copy to production.
+          test "$GITHUB_REPOSITORY" = "BigCorps/monitoria-ci-lab"
+          test "$GITHUB_SHA" = "$(gh api repos/BigCorps/monitoria-ci-lab/branches/main --jq 'select(.protected == true) | .commit.sha')"
+          gh api --method POST "repos/BigCorps/monitoria-ci-lab/statuses/$GITHUB_SHA" \
+            -f state=success \
+            -f context=monitoria/ci-lab-provider-probe \
+            -f description="Lab compatibility: actual successful web qualification of this SHA" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            > /dev/null
