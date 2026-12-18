@@ -1,0 +1,19 @@
+name: Read effective lab branch protection
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  rule-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read active rules and branch protection (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REPOSITORY" = "BigCorps/monitoria-ci-lab"
+          gh api repos/BigCorps/monitoria-ci-lab/branches/main --jq '{protected, sha:.commit.sha}'
+          gh api repos/BigCorps/monitoria-ci-lab/rules/branches/main --jq '[.[] | {type,rule_id:.ruleset_id,parameters}]'
+          gh api repos/BigCorps/monitoria-ci-lab/rulesets --jq '[.[] | {id,name,enforcement}]'
