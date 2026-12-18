@@ -1,0 +1,3 @@
+# Generated Vercel build metadata and dependency cache (as in MonitorIA).
+.vercel/
+node_modules/
