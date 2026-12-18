@@ -1,0 +1,18 @@
+name: Vercel provider probe (lab only)
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  statuses: write
+jobs:
+  probe:
+    if: github.repository == 'BigCorps/monitoria-ci-lab' && github.head_ref == 'lab/provider-probe-seed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Seed synthetic status on approved reference commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REPOSITORY" = "BigCorps/monitoria-ci-lab"
+          gh api --method POST "repos/BigCorps/monitoria-ci-lab/statuses/645e4db4b5a03f5b87f05203bbfded943a4258ab" -f state=success -f context=monitoria/ci-lab-provider-probe -f description="Synthetic Vercel provider probe; not a production qualification" >/dev/null
